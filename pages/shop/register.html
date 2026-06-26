@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Registration - LOCIVO</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body {
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+        .register-container {
+            width: 100%;
+            max-width: 600px;
+        }
+        .register-card {
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .register-header {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .register-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .register-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container animate-fade">
+        <div class="register-card glass-panel">
+            <div class="register-header">
+                <h1>Register Your Local Shop</h1>
+                <p>Provide business details to start selling online.</p>
+            </div>
+
+            <form id="shop-register-form" onsubmit="handleShopRegister(event)">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="reg-shop-name">Shop Name</label>
+                        <input type="text" id="reg-shop-name" class="form-control" required placeholder="Spice Junction">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reg-owner-name">Owner Name</label>
+                        <input type="text" id="reg-owner-name" class="form-control" required placeholder="Rajesh Kumar">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="reg-mobile">Mobile Number</label>
+                        <input type="tel" id="reg-mobile" class="form-control" required placeholder="9876543210">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" class="form-control" required placeholder="rajesh@spice.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-address">Shop Address</label>
+                    <input type="text" id="reg-address" class="form-control" required placeholder="12, Food Street, Near Metro Station">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-category">Shop Category</label>
+                    <select id="reg-category" class="form-control" required>
+                        <option value="">Select a category</option>
+                        <option value="Street Food">Street Food</option>
+                        <option value="Grocery">Grocery</option>
+                        <option value="Bakery">Bakery</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Flowers">Flowers</option>
+                        <option value="Stationery">Stationery</option>
+                        <option value="Flour Mills">Flour Mills</option>
+                        <option value="Supermarket">Supermarket</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div style="border-top: 1px solid var(--border-color); padding-top:1.5rem; margin-top:1rem;">
+                    <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:1rem;">Upload Documents (Mock)</h3>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="doc-aadhaar">Aadhaar Card (PDF/Image)</label>
+                            <input type="file" id="doc-aadhaar" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="doc-license">Business License</label>
+                            <input type="file" id="doc-license" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="doc-shop-img">Shop Cover Image URL (Optional)</label>
+                        <input type="text" id="doc-shop-img" class="form-control" placeholder="https://images.unsplash.com/photo-...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-password">Create Password</label>
+                    <input type="password" id="reg-password" class="form-control" required placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1.5rem; padding:0.9rem;">Register Shop & Request Verification</button>
+            </form>
+            
+            <p style="text-align:center; font-size:0.9rem; color:var(--text-secondary); margin-top:1rem;">
+                Already have a shop account? <a href="#" onclick="showShopLoginPrompt()" style="color:var(--primary); text-decoration:none; font-weight:600;">Log In</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        function handleShopRegister(event) {
+            event.preventDefault();
+            const shopName = document.getElementById("reg-shop-name").value;
+            const ownerName = document.getElementById("reg-owner-name").value;
+            const mobile = document.getElementById("reg-mobile").value;
+            const email = document.getElementById("reg-email").value;
+            const address = document.getElementById("reg-address").value;
+            const category = document.getElementById("reg-category").value;
+            const password = document.getElementById("reg-password").value;
+            const shopImage = document.getElementById("doc-shop-img").value || "https://images.unsplash.com/photo-1542838132-92c53300491e?w=500";
+
+            const shops = LocivoDb.get("shops");
+            const users = LocivoDb.get("users");
+
+            if (users.find(u => u.email === email)) {
+                showNotification("Email already exists", "warning");
+                return;
+            }
+
+            const newShopId = "shop_" + Date.now();
+            const newShop = {
+                id: newShopId,
+                name: shopName,
+                ownerName,
+                mobile,
+                email,
+                address,
+                category,
+                rating: 5.0,
+                distance: 2.5,
+                status: "Open",
+                verified: false, // Pending Admin Approval
+                image: shopImage
+            };
+
+            const newShopUser = {
+                id: "user_" + Date.now(),
+                email,
+                password,
+                role: "shop",
+                name: ownerName,
+                shopId: newShopId
+            };
+
+            shops.push(newShop);
+            users.push(newShopUser);
+
+            LocivoDb.set("shops", shops);
+            LocivoDb.set("users", users);
+
+            showNotification("Shop registered successfully! Pending admin verification approval.", "success");
+            
+            // Automatically log in
+            localStorage.setItem("locivo_active_user", JSON.stringify(newShopUser));
+
+            setTimeout(() => {
+                window.location.href = "dashboard.html";
+            }, 1500);
+        }
+
+        function showShopLoginPrompt() {
+            const email = prompt("Enter your shop owner email:");
+            const pass = prompt("Enter your password:");
+            if (!email || !pass) return;
+
+            const users = LocivoDb.get("users");
+            const user = users.find(u => u.email === email && u.password === pass && u.role === "shop");
+
+            if (user) {
+                localStorage.setItem("locivo_active_user", JSON.stringify(user));
+                window.location.href = "dashboard.html";
+            } else {
+                showNotification("Invalid credentials", "danger");
+            }
+        }
+    </script>
+</body>
+</html>

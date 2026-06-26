@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Products - LOCIVO</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/customer.css">
+</head>
+<body>
+
+    <header></header>
+
+    <main class="customer-container animate-fade">
+        <a href="home.html" class="btn btn-secondary" style="margin-bottom:2rem; text-decoration:none; display:inline-flex; align-items:center;">
+            &larr; Back to Shops
+        </a>
+
+        <!-- Shop details header -->
+        <div id="shop-header-info" class="glass-panel" style="padding:2.5rem; margin-bottom:2.5rem;">
+            <!-- Rendered dynamically -->
+        </div>
+
+        <h2 style="font-weight:800; margin-bottom:1.5rem;">Products Catalog</h2>
+        <div id="products-list" class="grid-products">
+            <!-- Rendered dynamically -->
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 LOCIVO. Every Local Shop, One Platform.
+    </footer>
+
+    <script src="../../assets/js/app.js"></script>
+    <script src="../../assets/js/customer.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = getLoggedInUser();
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            injectHeader("Shop details", "customer");
+            loadShopDetails();
+        });
+    </script>
+</body>
+</html>

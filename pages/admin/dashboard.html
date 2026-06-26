@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LOCIVO</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+    <style>
+        .tabs-admin {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+        .tab-btn-admin {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        .tab-btn-admin:hover, .tab-btn-admin.active {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        .tab-pane-admin {
+            display: none;
+        }
+        .tab-pane-admin.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <header></header>
+
+    <main class="admin-container animate-fade">
+        <div class="tabs-admin">
+            <button class="tab-btn-admin active" onclick="switchAdminTab('admin-tab-overview', this)">Overview</button>
+            <button class="tab-btn-admin" onclick="switchAdminTab('admin-tab-approvals', this)">Verification Queue</button>
+            <button class="tab-btn-admin" onclick="switchAdminTab('admin-tab-manage', this)">Management Board</button>
+        </div>
+
+        <!-- OVERVIEW SECTION -->
+        <div id="admin-tab-overview" class="tab-pane-admin active">
+            <div class="admin-dashboard-grid">
+                <div class="admin-card glass-panel">
+                    <div class="admin-card-value" id="admin-users">0</div>
+                    <div class="admin-card-label">Total Users</div>
+                </div>
+                <div class="admin-card glass-panel">
+                    <div class="admin-card-value" id="admin-shops">0</div>
+                    <div class="admin-card-label">Total Shops</div>
+                </div>
+                <div class="admin-card glass-panel">
+                    <div class="admin-card-value" id="admin-orders">0</div>
+                    <div class="admin-card-label">Total Orders Placed</div>
+                </div>
+                <div class="admin-card glass-panel">
+                    <div class="admin-card-value" id="admin-revenue">₹0</div>
+                    <div class="admin-card-label">Total platform GMV</div>
+                </div>
+            </div>
+            
+            <!-- Quick System Health panel -->
+            <div class="glass-panel" style="padding:2rem; margin-top:2rem;">
+                <h3 style="font-weight:700; margin-bottom:1.5rem;">System Health Indicators</h3>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.5rem;">
+                    <div>
+                        <span style="font-size:0.85rem; color:var(--text-muted); display:block; margin-bottom:0.25rem;">Server Status</span>
+                        <strong style="color:var(--success);">● Active & Responsive</strong>
+                    </div>
+                    <div>
+                        <span style="font-size:0.85rem; color:var(--text-muted); display:block; margin-bottom:0.25rem;">Database Synced</span>
+                        <strong style="color:var(--success);">● localStorage Online</strong>
+                    </div>
+                    <div>
+                        <span style="font-size:0.85rem; color:var(--text-muted); display:block; margin-bottom:0.25rem;">Delivery Network</span>
+                        <strong style="color:var(--primary);">● 1 Agent Active</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VERIFICATION QUEUE SECTION -->
+        <div id="admin-tab-approvals" class="tab-pane-admin">
+            <div class="verification-grid">
+                <!-- Shop approvals queue -->
+                <div class="glass-panel" style="padding:2rem;">
+                    <h3 style="font-weight:700; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem; margin-bottom:1.5rem;">Pending Shops Queue</h3>
+                    <div id="shop-verification-list">
+                        <!-- Dynamic queue lists -->
+                    </div>
+                </div>
+                <!-- Delivery approvals queue -->
+                <div class="glass-panel" style="padding:2rem;">
+                    <h3 style="font-weight:700; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem; margin-bottom:1.5rem;">Pending Delivery Partner Applications</h3>
+                    <div id="agent-verification-list">
+                        <!-- Dynamic queue lists -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MANAGEMENT BOARD SECTION -->
+        <div id="admin-tab-manage" class="tab-pane-admin">
+            <!-- Navigation secondary row -->
+            <div style="display:flex; flex-direction:column; gap:2.5rem;">
+                
+                <!-- Users Table -->
+                <div class="glass-panel" style="padding:2rem; overflow-x:auto;">
+                    <h3 style="font-weight:700; margin-bottom:1.25rem;">Registered Customers</h3>
+                    <table class="table-admin">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody id="m-users-body">
+                            <!-- Dynamic rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Shops Table -->
+                <div class="glass-panel" style="padding:2rem; overflow-x:auto;">
+                    <h3 style="font-weight:700; margin-bottom:1.25rem;">Merchant Outlets</h3>
+                    <table class="table-admin">
+                        <thead>
+                            <tr>
+                                <th>Shop Name</th>
+                                <th>Owner Name</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Verification</th>
+                            </tr>
+                        </thead>
+                        <tbody id="m-shops-body">
+                            <!-- Dynamic rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Delivery Agents Table -->
+                <div class="glass-panel" style="padding:2rem; overflow-x:auto;">
+                    <h3 style="font-weight:700; margin-bottom:1.25rem;">Delivery Partners</h3>
+                    <table class="table-admin">
+                        <thead>
+                            <tr>
+                                <th>Agent Name</th>
+                                <th>Vehicle Details</th>
+                                <th>Mobile</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="m-agents-body">
+                            <!-- Dynamic rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Orders Table -->
+                <div class="glass-panel" style="padding:2rem; overflow-x:auto;">
+                    <h3 style="font-weight:700; margin-bottom:1.25rem;">Platform Transactions Register</h3>
+                    <table class="table-admin">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Shop Name</th>
+                                <th>Customer Name</th>
+                                <th>Checkout GMV</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="m-orders-body">
+                            <!-- Dynamic rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 LOCIVO. Every Local Shop, One Platform.
+    </footer>
+
+    <script src="../../assets/js/app.js"></script>
+    <script src="../../assets/js/admin.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = getLoggedInUser();
+            if (!user || user.role !== "admin") {
+                window.location.href = "login.html";
+                return;
+            }
+
+            injectHeader("Admin Panel", "admin");
+            renderAdminDashboard();
+
+            // Refresh dashboards
+            setInterval(renderAdminDashboard, 3000);
+        });
+
+        function switchAdminTab(tabId, element) {
+            document.querySelectorAll(".tab-pane-admin").forEach(pane => pane.classList.remove("active"));
+            document.querySelectorAll(".tab-btn-admin").forEach(btn => btn.classList.remove("active"));
+            
+            document.getElementById(tabId).classList.add("active");
+            element.classList.add("active");
+        }
+    </script>
+</body>
+</html>

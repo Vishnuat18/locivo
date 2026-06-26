@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - LOCIVO</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/customer.css">
+</head>
+<body>
+
+    <header></header>
+
+    <main class="customer-container animate-fade" style="max-width: 800px;">
+        <h1 style="font-size:2.25rem; font-weight:800; margin-bottom:2rem; text-align:center;">Track Your Order</h1>
+
+        <!-- Stepper -->
+        <div class="glass-panel" style="padding:3rem 2rem; margin-bottom:2rem; position:relative;">
+            <div class="stepper-progress"></div>
+            <div class="stepper">
+                <div class="step">
+                    <div class="step-dot">📝</div>
+                    <div class="step-label">Placed</div>
+                </div>
+                <div class="step">
+                    <div class="step-dot">🤝</div>
+                    <div class="step-label">Accepted</div>
+                </div>
+                <div class="step">
+                    <div class="step-dot">📦</div>
+                    <div class="step-label">Ready</div>
+                </div>
+                <div class="step">
+                    <div class="step-dot">🚴</div>
+                    <div class="step-label">On Way</div>
+                </div>
+                <div class="step">
+                    <div class="step-dot">🏡</div>
+                    <div class="step-label">Delivered</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel" style="padding:2.5rem; display:flex; flex-direction:column; gap:1.5rem;">
+            <h3 style="font-weight:700; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem;">Fulfillment Information</h3>
+            
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem; font-size:0.95rem;">
+                <div>
+                    <span style="color:var(--text-muted); display:block; margin-bottom:0.25rem;">Order Number</span>
+                    <strong id="tracking-order-id">-</strong>
+                </div>
+                <div>
+                    <span style="color:var(--text-muted); display:block; margin-bottom:0.25rem;">Shop Name</span>
+                    <strong id="tracking-shop-name">-</strong>
+                </div>
+                <div style="grid-column: 1/-1;">
+                    <span style="color:var(--text-muted); display:block; margin-bottom:0.25rem;">Delivery Address</span>
+                    <strong id="tracking-address">-</strong>
+                </div>
+            </div>
+
+            <!-- Demo helper box to simulate changes locally -->
+            <div style="margin-top:1.5rem; padding:1.25rem; border-radius:var(--radius-md); background:var(--primary-light); border:1px dashed var(--primary); text-align:center;">
+                <p style="font-size:0.85rem; font-weight:600; color:var(--primary); margin-bottom:0.75rem;">💡 Simulating Operations (Quick Demo)</p>
+                <div style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap;">
+                    <button class="btn btn-secondary" onclick="simulateStatus('Accepted')" style="font-size:0.8rem; padding:0.4rem 0.8rem;">Accept Shop</button>
+                    <button class="btn btn-secondary" onclick="simulateStatus('Ready')" style="font-size:0.8rem; padding:0.4rem 0.8rem;">Mark Ready</button>
+                    <button class="btn btn-secondary" onclick="simulateStatus('OutForDelivery')" style="font-size:0.8rem; padding:0.4rem 0.8rem;">Out for Delivery</button>
+                    <button class="btn btn-secondary" onclick="simulateStatus('Delivered')" style="font-size:0.8rem; padding:0.4rem 0.8rem;">Deliver</button>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align:center; margin-top:2.5rem;">
+            <a href="home.html" class="btn btn-primary" style="text-decoration:none;">Go back to Home</a>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 LOCIVO. Every Local Shop, One Platform.
+    </footer>
+
+    <script src="../../assets/js/app.js"></script>
+    <script src="../../assets/js/customer.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = getLoggedInUser();
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            injectHeader("Order Tracking", "customer");
+            loadTrackingPage();
+
+            // Refresh periodically
+            setInterval(loadTrackingPage, 2000);
+        });
+
+        function simulateStatus(newStatus) {
+            const orderId = localStorage.getItem("locivo_active_order_id");
+            if (!orderId) return;
+
+            const orders = LocivoDb.get("orders");
+            const orderIndex = orders.findIndex(o => o.id === orderId);
+            if (orderIndex !== -1) {
+                orders[orderIndex].status = newStatus;
+                LocivoDb.set("orders", orders);
+                loadTrackingPage();
+                showNotification(`Order status updated to: ${newStatus}`, "info");
+            }
+        }
+    </script>
+</body>
+</html>

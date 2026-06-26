@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - LOCIVO</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/customer.css">
+</head>
+<body>
+
+    <header></header>
+
+    <main class="customer-container animate-fade">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+            <a href="home.html" class="btn btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center;">
+                &larr; Continue Shopping
+            </a>
+            <h1 style="font-size:2rem; font-weight:800; margin:0;">Shopping Cart</h1>
+        </div>
+
+        <div id="cart-content">
+            <!-- Rendered dynamically -->
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 LOCIVO. Every Local Shop, One Platform.
+    </footer>
+
+    <script src="../../assets/js/app.js"></script>
+    <script src="../../assets/js/customer.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = getLoggedInUser();
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            injectHeader("Cart summary", "customer");
+            loadCartPage();
+        });
+    </script>
+</body>
+</html>

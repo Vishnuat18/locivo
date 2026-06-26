@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Dashboard - LOCIVO</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/shop.css">
+</head>
+<body>
+
+    <header></header>
+
+    <main class="shop-container animate-fade">
+        <!-- Tab navigation -->
+        <div class="tabs-navigation">
+            <button class="tab-btn active" onclick="switchTab('tab-overview', this)">Overview</button>
+            <button class="tab-btn" onclick="switchTab('tab-orders', this)">Orders Board</button>
+            <button class="tab-btn" onclick="switchTab('tab-catalog', this)">Product Catalog</button>
+            <button class="tab-btn" onclick="switchTab('tab-settings', this)">Store Details</button>
+        </div>
+
+        <!-- OVERVIEW TAB -->
+        <div id="tab-overview" class="tab-pane active">
+            <div class="stats-grid">
+                <div class="glass-panel stat-card">
+                    <div class="stat-num" id="stat-pending">0</div>
+                    <div class="stat-title">Pending Orders</div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-num" id="stat-total-orders">0</div>
+                    <div class="stat-title">Total Orders</div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-num" id="stat-revenue">₹0</div>
+                    <div class="stat-title">Total Revenue</div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-num" id="stat-products">0</div>
+                    <div class="stat-title">Active Products</div>
+                </div>
+            </div>
+
+            <!-- Revenue Chart Demo -->
+            <div class="glass-panel" style="padding:2.5rem; margin-bottom:2rem;">
+                <h3 style="font-weight:700; margin-bottom:1.5rem;">Sales Performance Overview</h3>
+                <div style="display:flex; height:200px; align-items:flex-end; gap:1.5rem; border-left:2px solid var(--border-color); border-bottom:2px solid var(--border-color); padding:1rem;">
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.5rem; height:100%;">
+                        <div style="background:var(--primary); width:100%; height:40%; border-radius:var(--radius-sm) var(--radius-sm) 0 0; margin-top:auto;" title="₹4,000"></div>
+                        <span style="font-size:0.8rem; font-weight:600; color:var(--text-secondary);">Mon</span>
+                    </div>
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.5rem; height:100%;">
+                        <div style="background:var(--primary); width:100%; height:75%; border-radius:var(--radius-sm) var(--radius-sm) 0 0; margin-top:auto;" title="₹7,500"></div>
+                        <span style="font-size:0.8rem; font-weight:600; color:var(--text-secondary);">Tue</span>
+                    </div>
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.5rem; height:100%;">
+                        <div style="background:var(--primary); width:100%; height:50%; border-radius:var(--radius-sm) var(--radius-sm) 0 0; margin-top:auto;" title="₹5,000"></div>
+                        <span style="font-size:0.8rem; font-weight:600; color:var(--text-secondary);">Wed</span>
+                    </div>
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.5rem; height:100%;">
+                        <div style="background:var(--primary); width:100%; height:90%; border-radius:var(--radius-sm) var(--radius-sm) 0 0; margin-top:auto;" title="₹9,000"></div>
+                        <span style="font-size:0.8rem; font-weight:600; color:var(--text-secondary);">Thu</span>
+                    </div>
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.5rem; height:100%;">
+                        <div style="background:var(--primary); width:100%; height:60%; border-radius:var(--radius-sm) var(--radius-sm) 0 0; margin-top:auto;" title="₹6,000"></div>
+                        <span style="font-size:0.8rem; font-weight:600; color:var(--text-secondary);">Fri</span>
+                    </div>
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.5rem; height:100%;">
+                        <div style="background:linear-gradient(to top, var(--primary), #ec4899); width:100%; height:95%; border-radius:var(--radius-sm) var(--radius-sm) 0 0; margin-top:auto;" title="₹12,000"></div>
+                        <span style="font-size:0.8rem; font-weight:600; color:var(--text-secondary);">Today</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORDERS BOARD TAB -->
+        <div id="tab-orders" class="tab-pane">
+            <div class="orders-board">
+                <div class="glass-panel" style="padding:2rem;">
+                    <h3 style="font-weight:700; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem; margin-bottom:1.5rem;">Incoming Orders</h3>
+                    <div id="incoming-orders">
+                        <!-- Dynamic list -->
+                    </div>
+                </div>
+                <div class="glass-panel" style="padding:2rem;">
+                    <h3 style="font-weight:700; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem; margin-bottom:1.5rem;">Completed/Cancelled History</h3>
+                    <div id="order-history-list">
+                        <!-- Dynamic history list -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT CATALOG TAB -->
+        <div id="tab-catalog" class="tab-pane">
+            <div style="display:grid; grid-template-columns: 2fr 1fr; gap:2rem;">
+                <!-- Product list -->
+                <div class="glass-panel" style="padding:2rem;">
+                    <h3 style="font-weight:700; margin-bottom:1.5rem;">Manage Products</h3>
+                    <div class="table-responsive">
+                        <table class="table-catalog">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Price</th>
+                                    <th>Stock Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body">
+                                <!-- Dynamic products -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Add product form -->
+                <div class="glass-panel" style="padding:2rem; height:fit-content;">
+                    <h3 style="font-weight:700; margin-bottom:1.5rem;">Add New Product</h3>
+                    <form id="product-form" onsubmit="addProduct(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="p-name">Product Name</label>
+                            <input type="text" id="p-name" class="form-control" required placeholder="Paneer Tikka Roll">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="p-price">Price (₹)</label>
+                            <input type="number" id="p-price" class="form-control" required placeholder="120">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="p-stock">Initial Stock Level</label>
+                            <input type="number" id="p-stock" class="form-control" required value="50">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="p-desc">Description</label>
+                            <textarea id="p-desc" class="form-control" rows="3" placeholder="Description of the dish or product..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="p-image">Product Image URL</label>
+                            <input type="text" id="p-image" class="form-control" placeholder="https://unsplash.com/...">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Add to Menu/Catalog</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- SETTINGS TAB -->
+        <div id="tab-settings" class="tab-pane">
+            <div class="glass-panel" style="padding:2.5rem; max-width:600px; margin:0 auto;">
+                <h3 style="font-weight:700; border-bottom:1px solid var(--border-color); padding-bottom:1rem; margin-bottom:1.5rem;">Business Information</h3>
+                
+                <div style="display:flex; flex-direction:column; gap:1.25rem; margin-bottom:2rem;">
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                        <div>
+                            <span style="color:var(--text-muted); font-size:0.85rem; display:block;">Shop Name</span>
+                            <strong id="biz-name">-</strong>
+                        </div>
+                        <div>
+                            <span style="color:var(--text-muted); font-size:0.85rem; display:block;">Owner Name</span>
+                            <strong id="biz-owner">-</strong>
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                        <div>
+                            <span style="color:var(--text-muted); font-size:0.85rem; display:block;">Mobile Number</span>
+                            <strong id="biz-mobile">-</strong>
+                        </div>
+                        <div>
+                            <span style="color:var(--text-muted); font-size:0.85rem; display:block;">Email Address</span>
+                            <strong id="biz-email">-</strong>
+                        </div>
+                    </div>
+                    <div>
+                        <span style="color:var(--text-muted); font-size:0.85rem; display:block;">Store Category</span>
+                        <strong id="biz-category">-</strong>
+                    </div>
+                    <div>
+                        <span style="color:var(--text-muted); font-size:0.85rem; display:block;">Shop Location</span>
+                        <strong id="biz-address">-</strong>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:1rem;">
+                    <button id="shop-status-toggle" class="btn btn-primary" onclick="toggleShopStatus()">Close Shop</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 LOCIVO. Every Local Shop, One Platform.
+    </footer>
+
+    <script src="../../assets/js/app.js"></script>
+    <script src="../../assets/js/shop.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = getLoggedInUser();
+            if (!user || user.role !== "shop") {
+                window.location.href = "register.html";
+                return;
+            }
+
+            const shop = getShopDetails();
+            if (shop && !shop.verified) {
+                document.body.innerHTML = `
+                    <div style="display:flex; justify-content:center; align-items:center; height:100vh; flex-direction:column; gap:1.5rem; text-align:center; padding:1.5rem;">
+                        <span style="font-size:4rem;">⏳</span>
+                        <h1 style="font-weight:800;">Verification Pending</h1>
+                        <p style="color:var(--text-secondary); max-width:400px;">Your shop <strong>${shop.name}</strong> is currently pending verification. Go to Admin Panel to approve the shop registration request.</p>
+                        <a href="../admin/dashboard.html" class="btn btn-primary" style="text-decoration:none;">Go to Admin Panel (Verification Dashboard)</a>
+                    </div>
+                `;
+                return;
+            }
+
+            injectHeader("Merchant Panel", "shop");
+            renderShopDashboard();
+            
+            // Auto refresh incoming orders
+            setInterval(() => {
+                const shopId = getActiveShopId();
+                if (shopId) {
+                    const orders = LocivoDb.get("orders").filter(o => o.shopId === shopId);
+                    renderOrderLists(orders);
+                }
+            }, 3000);
+        });
+
+        function switchTab(tabId, element) {
+            document.querySelectorAll(".tab-pane").forEach(pane => pane.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+            
+            document.getElementById(tabId).classList.add("active");
+            element.classList.add("active");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - LOCIVO</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/customer.css">
+    <style>
+        .location-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-light);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: fit-content;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header></header>
+
+    <main class="customer-container animate-fade">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:1.5rem;">
+            <div class="location-bar" id="locationSelector" onclick="changeLocation()">
+                📍 <span id="current-location">Apt 201, Heights Residency, City Center</span>
+            </div>
+            
+            <a href="cart.html" class="btn btn-secondary" style="position:relative; text-decoration:none;">
+                🛒 View Cart
+                <span id="cart-count-badge" style="position:absolute; top:-8px; right:-8px; background:var(--danger); color:white; font-size:0.75rem; font-weight:700; width:20px; height:20px; border-radius:50%; display:none; align-items:center; justify-content:center; line-height:1;">0</span>
+            </a>
+        </div>
+
+        <div class="search-wrapper">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="shop-search" class="form-control search-input" placeholder="Search street food, groceries, bakery, mills..." oninput="handleSearch()">
+            </div>
+        </div>
+
+        <h3 style="font-weight:700; margin-bottom:1rem;">Categories</h3>
+        <div class="category-slider">
+            <div class="category-chip active" onclick="selectCategory('All', this)">🌐 All</div>
+            <div class="category-chip" onclick="selectCategory('Street Food', this)">🍲 Street Food</div>
+            <div class="category-chip" onclick="selectCategory('Grocery', this)">🍎 Grocery</div>
+            <div class="category-chip" onclick="selectCategory('Bakery', this)">🍞 Bakery</div>
+            <div class="category-chip" onclick="selectCategory('Fruits', this)">🍌 Fruits</div>
+            <div class="category-chip" onclick="selectCategory('Vegetables', this)">🥦 Vegetables</div>
+            <div class="category-chip" onclick="selectCategory('Flowers', this)">🌸 Flowers</div>
+            <div class="category-chip" onclick="selectCategory('Stationery', this)">✏️ Stationery</div>
+            <div class="category-chip" onclick="selectCategory('Flour Mills', this)">🌾 Flour Mills</div>
+            <div class="category-chip" onclick="selectCategory('Supermarket', this)">🛒 Supermarket</div>
+        </div>
+
+        <h2 style="font-weight:800; margin-top:2rem;">Nearby Shops</h2>
+        <div id="shops-list" class="grid-shops">
+            <!-- Rendered dynamically -->
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 LOCIVO. Every Local Shop, One Platform.
+    </footer>
+
+    <script src="../../assets/js/app.js"></script>
+    <script src="../../assets/js/customer.js"></script>
+    <script>
+        let currentCategory = "All";
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = getLoggedInUser();
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            injectHeader("Explore Shops", "customer");
+            
+            if (user.address) {
+                document.getElementById("current-location").innerText = user.address;
+            }
+
+            renderShops();
+            updateCartBadge();
+
+            // Auto-refresh shops listing to show newly approved shops dynamically
+            setInterval(() => {
+                renderShops(currentCategory, document.getElementById("shop-search").value);
+            }, 3000);
+        });
+
+        function selectCategory(cat, element) {
+            document.querySelectorAll(".category-chip").forEach(c => c.classList.remove("active"));
+            element.classList.add("active");
+            currentCategory = cat;
+            renderShops(currentCategory, document.getElementById("shop-search").value);
+        }
+
+        function handleSearch() {
+            const query = document.getElementById("shop-search").value;
+            renderShops(currentCategory, query);
+        }
+
+        function changeLocation() {
+            const newLoc = prompt("Enter your delivery location:", document.getElementById("current-location").innerText);
+            if (newLoc) {
+                document.getElementById("current-location").innerText = newLoc;
+                const user = getLoggedInUser();
+                user.address = newLoc;
+                localStorage.setItem("locivo_active_user", JSON.stringify(user));
+                
+                // Shuffle distances to make location change interactive
+                const shops = LocivoDb.get("shops");
+                shops.forEach(s => {
+                    s.distance = Math.random() * 8 + 0.5; // Random 0.5 to 8.5km
+                });
+                LocivoDb.set("shops", shops);
+                renderShops(currentCategory, document.getElementById("shop-search").value);
+                showNotification("Location updated successfully!", "success");
+            }
+        }
+    </script>
+</body>
+</html>

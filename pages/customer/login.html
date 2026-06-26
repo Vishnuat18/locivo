@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Access - LOCIVO</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body {
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+        }
+        .auth-card {
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .auth-header {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .auth-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .auth-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+        .toggle-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 1rem;
+        }
+        .toggle-text span {
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container animate-fade">
+        <div class="auth-card glass-panel">
+            <div class="auth-header">
+                <h1 id="form-title">Customer Login</h1>
+                <p id="form-desc">Welcome back! Access your local products.</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" required placeholder="customer@locivo.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Login</button>
+            </form>
+
+            <!-- Register Form (Hidden by default) -->
+            <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
+                <div class="form-group">
+                    <label class="form-label" for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" class="form-control" placeholder="Aman Sen">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" class="form-control" placeholder="newcustomer@locivo.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-address">Delivery Address</label>
+                    <input type="text" id="reg-address" class="form-control" placeholder="Apartment 201, Green Heights">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-password">Password</label>
+                    <input type="password" id="reg-password" class="form-control" placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Create Account</button>
+            </form>
+
+            <div class="toggle-text">
+                <span id="toggle-link" onclick="toggleAuthMode()">Don't have an account? Sign Up</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        let isLoginMode = true;
+
+        function toggleAuthMode() {
+            const loginForm = document.getElementById("login-form");
+            const regForm = document.getElementById("register-form");
+            const title = document.getElementById("form-title");
+            const desc = document.getElementById("form-desc");
+            const toggleLink = document.getElementById("toggle-link");
+
+            isLoginMode = !isLoginMode;
+
+            if (isLoginMode) {
+                loginForm.style.display = "block";
+                regForm.style.display = "none";
+                title.innerText = "Customer Login";
+                desc.innerText = "Welcome back! Access your local products.";
+                toggleLink.innerText = "Don't have an account? Sign Up";
+            } else {
+                loginForm.style.display = "none";
+                regForm.style.display = "block";
+                title.innerText = "Customer Registration";
+                desc.innerText = "Create an account to start ordering locally.";
+                toggleLink.innerText = "Already have an account? Log In";
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById("login-email").value;
+            const pass = document.getElementById("login-password").value;
+            
+            const users = LocivoDb.get("users");
+            const user = users.find(u => u.email === email && u.password === pass && u.role === "customer");
+
+            if (user) {
+                localStorage.setItem("locivo_active_user", JSON.stringify(user));
+                window.location.href = "home.html";
+            } else {
+                showNotification("Invalid credentials or role. Please try again.", "danger");
+            }
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById("reg-name").value;
+            const email = document.getElementById("reg-email").value;
+            const address = document.getElementById("reg-address").value;
+            const password = document.getElementById("reg-password").value;
+
+            if (!name || !email || !address || !password) {
+                showNotification("All fields are required", "warning");
+                return;
+            }
+
+            const users = LocivoDb.get("users");
+            if (users.find(u => u.email === email)) {
+                showNotification("Email already registered", "warning");
+                return;
+            }
+
+            const newUser = {
+                id: "user_" + Date.now(),
+                name,
+                email,
+                address,
+                password,
+                role: "customer"
+            };
+
+            users.push(newUser);
+            LocivoDb.set("users", users);
+            localStorage.setItem("locivo_active_user", JSON.stringify(newUser));
+            
+            showNotification("Registration successful!", "success");
+            setTimeout(() => {
+                window.location.href = "home.html";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

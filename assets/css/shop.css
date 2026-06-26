@@ -1,0 +1,102 @@
+/* Shop Owner Styles */
+
+.shop-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    width: 100%;
+}
+
+/* Tabs */
+.tabs-navigation {
+    display: flex;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+.tab-btn {
+    padding: 1rem 1.5rem;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+.tab-btn:hover, .tab-btn.active {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.tab-pane {
+    display: none;
+}
+.tab-pane.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+/* Stat Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+.stat-card {
+    padding: 2rem;
+    text-align: center;
+}
+.stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.25rem;
+}
+.stat-title {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* Order Board Grid */
+.orders-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+@media (max-width: 768px) {
+    .orders-board {
+        grid-template-columns: 1fr;
+    }
+}
+.order-card-shop {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--bg-accent);
+    margin-bottom: 1rem;
+}
+
+/* Catalog Styling */
+.table-responsive {
+    overflow-x: auto;
+}
+.table-catalog {
+    width: 100%;
+    border-collapse: collapse;
+}
+.table-catalog th, .table-catalog td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+.table-catalog th {
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+.table-catalog tr:hover {
+    background: rgba(99, 102, 241, 0.02);
+}
